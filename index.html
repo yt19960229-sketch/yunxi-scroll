@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#223f36">
-<meta name="referrer" content="no-referrer"><link rel="preload" href="game/6e7bd81d86bd5c61ef759848.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
+<meta name="referrer" content="no-referrer"><link rel="preload" href="game/fe326896376b394baea4b179.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
 <style>@font-face{font-family:Yunxi;src:url(text/8c1a42bdd8f05782a6541466.woff2) format('woff2');font-display:swap}
 :root{
  --ink:#302d24;--deep:#193e36;--pine:#21624e;--moss:#699060;--rust:#a33c29;--dull:#75644b;--gold:#e9c986;
@@ -875,7 +875,18 @@ button[aria-disabled=true] .sprite{opacity:.85;filter:saturate(.42)}
 .portLabel small{text-align:right;overflow-wrap:anywhere}
 .landscape{border:1px solid #8c703d;border-radius:6px;box-shadow:0 2px 2px #3b290d2a}
 .stockItem{gap:8px}
-.stockItem span{display:flex;flex-direction:column}
+.stockCount{display:flex;flex-wrap:wrap;gap:0 4px;align-items:baseline}
+.stockCount small{white-space:nowrap}
+#book .batchPicker{display:flex;flex-wrap:wrap;gap:3px;margin:7px 0}
+#book .batchPicker button{flex:1 1 auto;min-width:42px;padding:0 2px;white-space:nowrap;font-size:14px;min-height:44px}
+#book .craftHead{padding:1px 0}
+.batchOut,.batchCost{display:flex;gap:4px 8px;align-items:center;flex-wrap:wrap}
+.batchOut>div{max-width:100%}
+#book .batchStep{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+#book .batchStep strong{min-width:46px;text-align:center}
+#book .batchStep button{font-size:18px;width:44px;height:44px;padding:0}
+#book .productUse{margin:6px 0;color:#295f51;line-height:1.45}
+@media(max-width:420px){#book .stockItem{padding:6px 4px;gap:4px}#book .stockItem .sprite{width:28px}}
 @media(max-width:710px){.flowLine .sprite{width:31px;height:42px}.flowLine .acts{gap:4px}.flowLine .stretch{min-width:64px}.flowLine .row{gap:4px}.flowLine .line small{font-size:12px}.flowLine .acts button{padding:0}.book .flowLine{font-size:13px}.portLabel small{font-size:11px}}
 .portScene{background-image:var(--scenePorts)}
 
@@ -3326,5 +3337,5 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
 <div id="toast" role="status" aria-live="polite"></div>
 <input id="openfile" type="file" accept=".json,application/json" hidden>
 <div id="loading"><div class="loadseal">水</div><strong>云溪长卷</strong><span id="loadmsg">铺开芦湾的山水</span><progress id="bar" value="0" max="13"></progress><a class="webRetry" href="./">若进度长时间不变，点此重新载入</a></div>
-<script src="game/6e7bd81d86bd5c61ef759848.js"></script>
+<script src="game/fe326896376b394baea4b179.js"></script>
 </body></html>
