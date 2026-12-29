@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#223f36">
-<meta name="referrer" content="no-referrer"><link rel="preload" href="game/9287c0f7f3ad6bd137cf9614.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
-<style>@font-face{font-family:Yunxi;src:url(text/146426c5ec193057c6784636.woff2) format('woff2');font-display:swap}
+<meta name="referrer" content="no-referrer"><link rel="preload" href="game/1abf7ab3975b01fd89257241.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
+<style>@font-face{font-family:Yunxi;src:url(text/05be4f7c3f23771e543288bd.woff2) format('woff2');font-display:swap}
 :root{
  --ink:#302d24;--deep:#193e36;--pine:#21624e;--moss:#699060;--rust:#a33c29;--dull:#75644b;--gold:#e9c986;
  --faint:#bd94595e;--paper:#f5e8c6;--cream:#fff6de;--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px);
@@ -2727,6 +2727,18 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
   #book.canalBook .cnTotal{gap:0 4px}
 }
 
+/* 决定是否扣料时，标题和两枚按钮始终可见，只有长正文滚动。 */
+#ask .dialog{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+#ask .dialog>h2,#ask .dialog>.acts{flex:none}
+#ask .confirmBody{min-height:0;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere;line-height:1.5}
+#ask .dialog>.acts button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-height:420px),(max-width:420px){
+ #ask .dialog{padding:12px 15px}
+ #ask .dialog>h2{margin-bottom:7px;font-size:1.26em;line-height:1.25}
+ #ask .dialog>.acts{margin-top:10px;gap:6px;flex-wrap:nowrap}
+ #ask .dialog>.acts button{min-width:72px;padding:5px 9px;min-height:44px}
+}
+
 /* 安卓老版 WebView 的弹性布局间隔、画幅与按钮回退。 */
 @supports not (aspect-ratio:1 / 1) {
   .frontSign>*{margin:0 5px}
@@ -2814,5 +2826,5 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
 <div id="toast" role="status" aria-live="polite"></div>
 <input id="openfile" type="file" accept=".json,application/json" hidden>
 <div id="loading"><div class="loadseal">水</div><strong>云溪长卷</strong><span id="loadmsg">铺开芦湾的山水</span><progress id="bar" value="0" max="13"></progress><a class="webRetry" href="./">若进度长时间不变，点此重新载入</a></div>
-<script src="game/9287c0f7f3ad6bd137cf9614.js"></script>
+<script src="game/1abf7ab3975b01fd89257241.js"></script>
 </body></html>
