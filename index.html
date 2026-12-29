@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#223f36">
-<meta name="referrer" content="no-referrer"><link rel="preload" href="game/5aae28881b5d4a5ac483202d.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
+<meta name="referrer" content="no-referrer"><link rel="preload" href="game/fd4e1f0b621f42143e8cfabc.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
 <style>@font-face{font-family:Yunxi;src:url(text/9fc4d62ce7a20e0e9aa907ac.woff2) format('woff2');font-display:swap}
 :root{
  --ink:#302d24;--deep:#193e36;--pine:#21624e;--moss:#699060;--rust:#a33c29;--dull:#75644b;--gold:#e9c986;
@@ -2752,8 +2752,14 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
 }
 .manualIntro p>span{display:inline-block;max-width:100%;vertical-align:top}
 @media(max-height:420px){
- #book.manualBook .manualIntro:has(+details[open]){min-height:46px}
- #book.manualBook .manualIntro:has(+details[open]) img{width:46px;height:46px}
+ #book.manualBook .manualIntro:has(~details[open]){min-height:46px}
+ #book.manualBook .manualIntro:has(~details[open]) img{width:46px;height:46px}
+}
+#book.manualBook .ruleFold p{text-wrap:balance}
+@media(max-height:420px){
+ #book.manualBook .manualIntro:has(~details[name=manual][open]){display:none}
+ #book.manualBook .ruleFold[name=manual]{margin-top:0}
+ #book.manualBook .ruleFold[name=manual]>div{padding-bottom:2px}
 }
 
 /* 大字和窄屏下保留各处原来的层次，避免标记叠着小字继续缩小。 */
@@ -2934,5 +2940,5 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
 <div id="toast" role="status" aria-live="polite"></div>
 <input id="openfile" type="file" accept=".json,application/json" hidden>
 <div id="loading"><div class="loadseal">水</div><strong>云溪长卷</strong><span id="loadmsg">铺开芦湾的山水</span><progress id="bar" value="0" max="13"></progress><a class="webRetry" href="./">若进度长时间不变，点此重新载入</a></div>
-<script src="game/5aae28881b5d4a5ac483202d.js"></script>
+<script src="game/fd4e1f0b621f42143e8cfabc.js"></script>
 </body></html>
