@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#223f36">
-<meta name="referrer" content="no-referrer"><link rel="preload" href="game/15d461337306a3be09a9c77e.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
-<style>@font-face{font-family:Yunxi;src:url(text/d55529301b929c86d796643b.woff2) format('woff2');font-display:swap}
+<meta name="referrer" content="no-referrer"><link rel="preload" href="game/d265a9d6488113d148f57388.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
+<style>@font-face{font-family:Yunxi;src:url(text/3c5aaa120906f6d9fc72d38a.woff2) format('woff2');font-display:swap}
 :root{
  --ink:#302d24;--deep:#193e36;--pine:#21624e;--moss:#699060;--rust:#a33c29;--dull:#75644b;--gold:#e9c986;
  --faint:#bd94595e;--paper:#f5e8c6;--cream:#fff6de;--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px);
@@ -2734,7 +2734,11 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
 #book.merchantPage{width:min(856px,96vw)}
 #book.merchantPage .tabs button{flex:1}
 #book.merchantPage footer .acts{margin:0}
-@media(max-width:360px){#book.merchantPage .mcAccounts .mcPair button{font-size:14px;padding-left:1px;padding-right:1px;padding-inline:1px}}
+@media(max-width:360px){
+ #book.merchantPage .mcPair button{font-size:13px;padding-left:1px;padding-right:1px;padding-inline:1px}
+ #book.merchantPage .mcLedger>div:not(.mcInfo){font-size:14px}
+ #book.merchantPage .mcHint{font-size:14px}
+}
 .mcTrade,.mcAccounts{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:12px;line-height:1.35}
 .mcAccounts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mcShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:6px}
@@ -2752,6 +2756,7 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
 #book .mcCounter button{min-width:0;padding:4px;white-space:normal;flex-wrap:wrap;gap:0 6px;line-height:1.3}
 .mcCounter button small{display:block;font-weight:500;font-size:.9em}
 .mcPair button small{width:100%}
+.mcPrice{white-space:nowrap}
 #book .mcCounter button[aria-disabled=true]{color:#766042}
 #book .mcSell:not([aria-disabled]){background:linear-gradient(125deg,#f6e8c3,#edd59d);color:#6a411e;border-color:#b8904e}
 .mcHint{font-size:.94em;color:#6b4929}
@@ -2792,7 +2797,7 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
 }
 @media(min-width:521px) and (max-width:605px),(max-width:340px){
  .mcQty .mcNumbers{grid-template-columns:repeat(3,minmax(0,1fr))}
- .mcQty .mcNumbers button:nth-child(2){display:none}
+ .mcQty .mcNumbers button:nth-child(2):not(.mcPicked),.mcQty .mcNumbers button.mcPicked:nth-child(2)+button{display:none}
 }
 @media(max-height:335px){
  #book.merchantPage .content{padding:4px 7px}
@@ -2837,14 +2842,32 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
 }
 @media(max-width:620px){
  #book.freightPage .fxPlace,#book.freightPage .fxGoods{gap:4px}
- .fxSplit{grid-template-columns:1fr}
- .fxCells{grid-template-columns:repeat(2,1fr)}
+ #book .fxCol button{font-size:14px;padding-left:6px;padding-right:6px;padding-inline:6px}
+ #book .fxHint{font-size:14px}
+ #book.freightPage .fxGoods{font-size:14px}
+ #book.freightPage .fxCell{font-size:14px;gap:4px}
+ #book.freightPage .fxCell small{font-size:12px}
  .fxCost{font-size:13px}
  #book.freightPage footer,#book.freightPage footer .acts{gap:4px;flex-wrap:nowrap}
  #book.freightPage footer button{font-size:14px;white-space:nowrap;padding-left:6px;padding-right:6px;padding-inline:6px}
  .fxRecord{align-items:stretch}
  .fxRecord>div:first-of-type{flex-basis:200px}
  #book .fxRecord .acts button{padding-left:7px;padding-right:7px;padding-inline:7px}
+}
+@media(max-width:534px){
+ .fxSplit{grid-template-columns:1fr}
+ .fxCells{grid-template-columns:repeat(2,1fr)}
+ #book.freightPage .fxPlace{display:flex;flex-direction:column;gap:1px}
+ .fxPlace svg{display:none}
+ .freightPage footer .acts .fxCost{max-width:114px}
+ #book.freightPage .tabs button{padding-left:3px;padding-right:3px;padding-inline:3px}
+}
+@media(max-height:350px){
+ #book.freightPage .content{padding:3px 7px}
+ #book.freightPage .fxCell{min-height:44px;padding-top:2px;padding-bottom:2px;padding-block:2px}
+ .fxCol{gap:2px;padding:3px}
+ .fxRoute{margin-bottom:3px}
+ #book.freightPage .fxGoods{padding-top:1px;padding-bottom:1px;padding-block:1px}
 }
 
 .relocateEntry{display:flex;gap:12px;align-items:center;margin:9px 0 4px}
@@ -3259,5 +3282,5 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
 <div id="toast" role="status" aria-live="polite"></div>
 <input id="openfile" type="file" accept=".json,application/json" hidden>
 <div id="loading"><div class="loadseal">水</div><strong>云溪长卷</strong><span id="loadmsg">铺开芦湾的山水</span><progress id="bar" value="0" max="13"></progress><a class="webRetry" href="./">若进度长时间不变，点此重新载入</a></div>
-<script src="game/15d461337306a3be09a9c77e.js"></script>
+<script src="game/d265a9d6488113d148f57388.js"></script>
 </body></html>
