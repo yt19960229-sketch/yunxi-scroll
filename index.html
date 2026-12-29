@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#223f36">
-<meta name="referrer" content="no-referrer"><link rel="preload" href="game/06839340c0fd9f320732f837.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
-<style>@font-face{font-family:Yunxi;src:url(text/5c3f5766735e836956e251b2.woff2) format('woff2');font-display:swap}
+<meta name="referrer" content="no-referrer"><link rel="preload" href="game/bda4ddb4aff5b8f09e6ac4d5.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
+<style>@font-face{font-family:Yunxi;src:url(text/146426c5ec193057c6784636.woff2) format('woff2');font-display:swap}
 :root{
  --ink:#302d24;--deep:#193e36;--pine:#21624e;--moss:#699060;--rust:#a33c29;--dull:#75644b;--gold:#e9c986;
  --faint:#bd94595e;--paper:#f5e8c6;--cream:#fff6de;--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px);
@@ -69,6 +69,12 @@ button.link{text-decoration:underline;text-underline-offset:4px}
 #loading,#world,#title,#valley,#hud,#veil,#ask,#planning{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%}
 #loading,#veil,#ask{display:flex;align-items:center;justify-content:center;
  padding:calc(var(--safeT) + 9px) calc(var(--safeR) + 13px) calc(var(--safeB) + 9px) calc(var(--safeL) + 13px)}
+/* 普通弹框围绕整个视口居中。成对留出相等的空间，防止单边开孔挤偏弹框。 */
+#veil,#ask{
+ --dialogX:max(var(--safeL),var(--safeR));--dialogY:max(var(--safeT),var(--safeB));
+ --dialogGapX:13px;--dialogGapY:9px;
+ padding:max(var(--dialogGapY),calc(var(--dialogY) + 4px)) max(var(--dialogGapX),calc(var(--dialogX) + 4px))
+}
 #loading{z-index:10;background:var(--paperTex);gap:12px;flex-direction:column}
 #loading strong{font:44px/1.2 var(--hui);letter-spacing:.12em;color:var(--deep)}
 #loading progress{accent-color:var(--pine);height:6px}
@@ -168,7 +174,7 @@ button.cost{min-height:44px}
  .grid.four,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
  #book header h2{max-width:78%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .book{width:100%}
- #veil,#ask{padding:calc(var(--safeT) + 7px) 7px calc(var(--safeB) + 7px)}
+ #veil,#ask{--dialogGapX:7px;--dialogGapY:7px}
 }
 
 #title{isolation:isolate;overflow:hidden;--titleW:43vw;background:#eee0bb}
@@ -2368,6 +2374,359 @@ button.house-mat{display:flex;align-items:center;text-align:left;gap:6px;padding
  #book.seasonClock .paperbox h3:first-child{margin-bottom:4px}
 }
 
+/* 统一使用墨绿、暖白和少量朱砂。触控热区与装饰分开，保留原始按钮尺寸。 */
+:root{
+ --ink:#263c37;--pine:#176555;--deep:#173f38;--dull:#656654;--rust:#a13e27;--faint:#9e926844;
+ --paper:#f9f4e7;--cream:#fffaf0;--gold:#e7c582;
+ --paperTex:radial-gradient(ellipse at 17% 20%,#fffef8bd,transparent 65%),linear-gradient(130deg,#f7f1df,#f7f4e9 62%,#efe7d2)
+}
+#veil,#ask{background:#102b288a}
+#ask{background:#0d211eb8}
+.book,.dialog{border:1px solid #ffe8bb;box-shadow:0 13px 46px #0a201e77,0 0 0 3px #193a34d9;border-radius:15px}
+.dialog{box-shadow:0 14px 42px #0a1614aa,0 0 0 2px #c9af7d}
+#book>header{
+ background:radial-gradient(ellipse at 90% -160%,#6bad84a6,transparent 75%),linear-gradient(100deg,#193e39,#255e52);
+ color:#fff9df;border-bottom:2px solid #d7b97c;gap:10px
+}
+#book>header h2{color:#fff8df;font-size:clamp(23px,2.36vw,31px);letter-spacing:.08em}
+#book>header small{color:#e5eee0;font-weight:500}
+#book>header .leaf{background:#f7e5be;width:10px;height:10px;box-shadow:0 0 0 3px #25463e,0 0 0 4px #d2b57b;margin-left:11px}
+#book>header .ic{color:#fff7dc;border-color:transparent;background:transparent;box-shadow:none}
+#book>header .symbol{width:22px;height:22px}
+#book>footer{background:#eee8d7;border-top:1px solid #caba964f;box-shadow:0 -2px 7px #7860280a}
+#book>.tabs{background:#eeeada;border-bottom:1px solid #cabc9945}
+.tabs .tab{color:#666450;min-height:44px;font-size:1em}
+.tabs .tab.current{background:linear-gradient(0deg,#17655510,transparent);box-shadow:inset 0 -3px var(--pine);color:#155548}
+button{border-radius:9px;background:#fffaf0;color:#334c40;box-shadow:0 1px 2px #45372511;border-color:#ad9975a6}
+button.prime,.chosen,.tall.selected,.personPick.chosen{background:linear-gradient(114deg,#267664,#195447);border-color:#154f42;color:#fff9e6;box-shadow:0 2px 3px #1e402026,inset 0 1px #ffffff25}
+button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#eae6d7;border-color:#d5cbb5;box-shadow:none}
+.tall:not(.chosen):not(.selected):not([aria-disabled=true]),.personPick:not(.chosen):not(.selected):not([aria-disabled=true]){
+ background:linear-gradient(108deg,#ffffffcf,#fffaf0b8);border:1px solid #ccbfa277;box-shadow:0 2px 4px #7665410a
+}
+.paperbox{border-color:#b8a78366;background:#fffdf6b5;border-radius:11px;box-shadow:0 2px 4px #403e2a08}
+.tall>.symbol:last-child{opacity:.6}
+.tall>img,.startChoices .sprite{filter:drop-shadow(0 2px 2px #50380820)}
+.tall.selected small{color:#e6f3df}
+.startBook .startOpt{border-radius:10px;gap:12px}
+.startBook .startOpt b{font:1.44em/1.3 var(--hui)}
+.startBook .startOpt small{font:500 .92rem/1.45 system-ui,sans-serif}
+.startBook .startOpt.selected{background:linear-gradient(105deg,#20514b,#287861);color:#ffefc4}
+.startBook .startOptions{padding:5px 12px;background:#ede8d65e;border-left:2px solid #c5ae7d8c;border-radius:4px 11px 11px 4px}
+.startBook .startOptions .acts>button{flex:1}
+.startBook input{border-color:#afa384a8;background:#fffdf4}
+#title .enter{border-radius:8px;border:1px solid #f1d492;background:linear-gradient(124deg,#2a705e,#133f39);color:#fff6d4;box-shadow:0 3px 12px #46361730,0 0 0 3px #245849,inset 0 0 10px #fff1c116}
+#title .frontLinks button{color:#203f36;font-weight:600}
+#hud .resource,#hud .dateButton,#hud .iconPaper,#hud .menuB,#hud .transport{
+ color:#fff7dc;background:linear-gradient(112deg,#143d38f7,#1b4842eb);border:1px solid #ffe6adcc;
+ box-shadow:0 2px 7px #15392d47,inset 0 0 0 2px #0b302744
+}
+#hud .dateButton{border-radius:12px}
+#hud .location{color:#fff6d9;letter-spacing:.04em;border-radius:0;padding-left:10px;padding-right:10px;padding-inline:10px;background:linear-gradient(transparent 6px,#163e38ed 6px,#173f39ef 38px,transparent 38px);clip-path:polygon(0 0,96% 0,100% 50%,96% 100%,0 100%)}
+#hud .resource{border-radius:12px}
+#hud .infoToken b{font-weight:650}
+#hud .infoToken b.low{color:#ffb08e}
+#hud .transport{border-radius:26px}
+#hud .transport .togglePlay{background:linear-gradient(#f9e9b9,#e9ca86);color:#183e35;box-shadow:inset 0 0 0 3px #173d35}
+#hud .hintSlip{border-radius:10px;border:1px solid #ffedb9;border-left:4px solid #bb4f35;background:linear-gradient(109deg,#fffbef,#fff3d6f5);box-shadow:0 2px 9px #233c292e}
+#hud .hintSlip .goal b{color:#194a3b}
+#hud .stopTag{writing-mode:horizontal-tb;top:calc(var(--top) + 6px);font-family:inherit;font-size:12px;line-height:18px;border-radius:6px;padding:6px 7px 6px 10px;background:#8a3b29ef}
+#hud .dock{background:linear-gradient(125deg,#133d39f5,#1e4d41f5);border-radius:16px;border:1px solid #f5d599e6;
+ box-shadow:0 3px 8px #153a324f,inset 0 0 0 2px #143c34a1;gap:1px;padding:2px 5px 3px}
+#hud .dock .dockButton{min-height:49px}
+#hud .dock .dockButton>i:not(.badge){width:clamp(34px,3.6vw,47px);height:clamp(34px,3.6vw,47px);box-shadow:none;background:none;border:none}
+#hud .dock .dockButton>i img.sprite{width:100%;height:100%;filter:drop-shadow(0 1px 1px #092119b3)}
+#hud .dock .dockButton .symbol{color:#ffe4ab}
+#hud .dock .dockButton>span{font:600 clamp(12px,1.04vw,15px)/1.32 system-ui,'Microsoft YaHei',sans-serif;letter-spacing:.07em;margin:0;color:#fff6dc;border:none;background:none;box-shadow:none;padding:0 2px 1px}
+#hud .dock .dockButton:active{background:#ffe5aa23;border-radius:10px}
+#hud .dock .badge{top:0;right:0;min-width:17px;height:17px;background:#c23e28;font-size:11px}
+#hud .radials .dockButton>i:not(.badge){box-shadow:0 0 0 1px #f6dfa1,0 2px 4px #1b402e47;background:#f9efd4}
+#hud .radials .dockButton>span{font:600 12px/1.45 system-ui;border-radius:6px}
+@media(max-height:470px){.book,.dialog{border-radius:11px}#book>header h2{font-size:23px}.tabs .tab{min-height:44px}
+ .startBook .startOptions{padding:3px 9px}.startBook .startOpt b{font-size:1.27em}.startBook .startOpt small{font-size:12px}}
+@media(max-width:761px){#hud .dock{padding-left:3px;padding-right:3px;padding-inline:3px;gap:0}#hud .stopTag{display:none}}
+@media(max-width:570px){.startBook .startOpt{gap:8px}.startBook .startOpt b{font-size:1.4em}#hud .dock{padding-left:2px;padding-right:2px;padding-inline:2px}#book>header{gap:6px}}
+
+@media (max-height:470px) and (min-width:550px){
+ #book.replyBook .lg-pane{padding:5px 9px;margin-bottom:6px}
+ .replyBook .lg-icon img{height:40px;width:40px}
+ .replyBook .lg-copy h3{font-size:18px;margin:0 0 2px}
+ .replyBook .lg-lettercard{gap:2px;padding:6px 9px}
+ .replyBook .lg-lettercard h3{display:none}
+ .replyBook .lg-lettercard>p{min-height:0;line-height:1.35}
+ .replyBook .lg-lettercard .row{padding:0;gap:5px}
+ .replyBook .lg-lettercard .costs{margin:0;gap:4px}
+ .replyBook .lg-lettercard .costs img{width:22px;height:22px}
+ .replyBook .lg-lettercard .costs .cost{padding-left:4px;padding-right:4px;padding-inline:4px}
+ .replyBook .lg-pane p{line-height:1.35}
+}
+#hud button[aria-label="舆图"]{display:flex;flex-direction:column;gap:0;line-height:1;padding:0 7px}
+#hud button[aria-label="舆图"] .symbol{width:20px;height:20px}
+#hud button[aria-label="舆图"]:after{content:"地图";font:600 11px/1.1 system-ui;letter-spacing:.03em}
+
+.realmBody{grid-template-columns:minmax(0, .86fr) minmax(0,1.2fr)}
+#book .landTabs{padding:0 var(--space);gap:0}
+#book .landTabs .tab{flex:1;gap:7px;min-width:108px;justify-content:center;align-items:center;line-height:1.25;font-size:1em}
+.landTabs .tab small{display:block;font-weight:500;font-size:.82em}
+.landTabs svg{flex-shrink:0}
+.landTabs .landOwned{color:#27755d}
+.landTabs .current small{color:#496f60}
+.landArt{height:clamp(112px,23vh,184px);border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(#a5cecb,#f5ecd1 63%,#7aab85 64%,#6e9e71);isolation:isolate;box-shadow:0 0 0 1px #223f3424}
+.landArt.land1{background:linear-gradient(#99c1bc,#eeefd5 65%,#578572 66%,#40796c)}
+.landArt.land2{background:linear-gradient(#ead7b4,#ffe9c8 65%,#ca915d 67%,#b07148)}
+.landArt.land3{background:linear-gradient(#89b7c3,#fff3da 64%,#7cacac 66%,#577c78)}
+.landArt.land4{background:linear-gradient(#efbf95,#f9ecd2 65%,#b78f54 66%,#8b754b)}
+.landArt:after,.landArt:before,.landArt .slope{content:'';position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:-1}
+.landArt:before{background:radial-gradient(circle at 66% 27%,#fff9d5 0 6%,transparent 6.6%),linear-gradient(168deg,transparent 74%,#fffbdb73 75% 78%,transparent 79%)}
+.landArt .slope,.landArt .slope:before{clip-path:polygon(0 74%,8% 60%,20% 64%,28% 44%,33% 49%,44% 32%,48% 33%,56% 44%,63% 38%,72% 50%,88% 24%,96% 40%,100% 38%,100% 65%,0 68%);background:linear-gradient(#487f79ac,#719e8b48)}
+.landArt:after{background:linear-gradient(90deg,#113d36f5,#214b3bd6 20%,#22493788 42%,transparent 68%)}
+.landArt .sprite{position:absolute;width:36%;height:83%;object-fit:contain;object-position:right bottom;bottom:9%;right:8%;filter:drop-shadow(0 5px 3px #173a3a35)}
+.landArt .groveEmblem{height:68%;right:-5%;bottom:5%}
+.landName{display:flex;flex-direction:column;justify-content:center;position:absolute;top:0;right:0;bottom:0;left:6%;inset:0 0 0 6%;color:#fffbea;gap:4px}
+.landName h2{font-size:clamp(30px,3vw,42px);color:#fff7db}
+.landName small,.landName b{color:#ffdf99;letter-spacing:.05em}
+.landReq{display:grid;gap:4px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#book .landAsk{justify-content:flex-start;gap:4px;min-width:0;text-align:left;padding:5px 8px;font-weight:600;font-size:.94em;white-space:normal}
+#book .landAsk svg{flex:none}
+#book .landAsk small{margin-left:auto;white-space:nowrap}
+#book .landAsk.met{background:#e3eddf8c;box-shadow:none;color:#3b665a;border:1px solid #ccdbca}
+#book .landAsk.lack{color:#8e401e;background:#fff7e5;border-color:#d5a470}
+#book .landAsk.lack small{color:#9d4929}
+.landOrder{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--faint)}
+.landOrder small{display:block}
+.landOrder button,.landOrder img{flex-shrink:0}
+.realmBody h3{margin:10px 0 6px}
+.realmBody h3:first-child{margin-top:0}
+.realmBody .acts{gap:5px}
+.realmBody button{padding-left:9px;padding-right:9px;padding-inline:9px}
+.realmBody .landLink{padding-left:8px;padding-right:8px;padding-inline:8px;color:#21624e}
+.mapList .realmEntry{grid-column:1/-1}
+@media(max-width:700px){.landReq{grid-template-columns:minmax(0,1fr)}.realmBody{grid-template-columns:1fr 1fr}.realmBody .note{font-size:13px}}
+@media(max-width:565px){.realmBody{grid-template-columns:minmax(0,1fr)}#book .landTabs .tab{min-width:92px;padding-left:5px;padding-right:5px;padding-inline:5px}.landReq{grid-template-columns:repeat(2,minmax(0,1fr))}.landArt{height:109px}.realmBook footer button{padding:4px 8px}}
+@media(max-width:390px){.landReq{grid-template-columns:minmax(0,1fr)}.realmBook footer .acts{gap:3px}.realmBook footer button{padding-left:6px;padding-right:6px;padding-inline:6px;font-size:13px}}
+
+#book.atlasBook .content{padding:0;overflow:hidden;background:#355448;flex:none;min-height:0;flex-shrink:1}
+.riverChart{height:clamp(128px,calc(100vh - 2 * var(--dialogY) - 189px),410px);width:100%;position:relative;overflow:hidden;max-height:37vw}
+.riverChart>canvas{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;display:block;width:100%;height:100%;cursor:pointer}
+#oldAtlas{pointer-events:none}
+.liftMist{animation:driftAside 1.45s ease-out both}
+@keyframes driftAside{0%{opacity:1}100%{opacity:0;transform:translate(3%, -1%)}}
+#book.atlasBook .atlasPoint{position:absolute;transform:translate(-50%,-50%);box-shadow:0 3px 9px #14332269,inset 0 0 0 2px #31574f88;
+ border:1px solid #fff9ddde;border-radius:9px;background:#274945ed;color:#fff8dc;gap:0;padding:5px 10px;min-width:79px;flex-direction:column;max-width:18.5%}
+.atlasPoint b{display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font:400 clamp(17px,1.85vw,24px)/1.2 var(--hui)}
+.atlasPoint small{white-space:nowrap;font:500 12px/1.4 system-ui}
+#book.atlasBook .atlasPoint.mist{background:#f2f3e5f5;color:#35514b;border-color:#546964}
+.atlasPoint.mist small{color:#55635e}
+#book.atlasBook .atlasPoint.clear{border-color:#ffda93}
+#book.atlasBook .atlasPoint.here{background:#993e25ed;box-shadow:0 3px 9px #173c3269,0 0 0 2px #773428ad}
+.atlasPoint.clear small{color:#fbe8b2}
+.atlasPoint.clear:after{content:'';position:absolute;height:7px;width:7px;left:calc(50% - 4px);bottom:-5px;transform:rotate(45deg);background:#ffe69b;border:1px solid #765732}
+.atlasPoint:active{filter:brightness(1.15)}
+.atlasBook footer .acts{gap:5px;min-width:0;flex-wrap:nowrap;overflow:auto}
+.atlasBook footer button{white-space:nowrap;padding-left:10px;padding-right:10px;padding-inline:10px;flex-shrink:0}
+#book.atlasBook footer{flex-wrap:nowrap}
+@media(max-height:500px){.riverChart{height:calc(100vh - 2 * var(--dialogY) - 169px)}}
+@media(max-width:630px){#book.atlasBook .atlasPoint{padding:3px 6px;min-width:69px;max-width:24%}.atlasPoint b{font-size:16px}.atlasPoint small{font-size:11px}.atlasBook footer button{padding-left:7px;padding-right:7px;padding-inline:7px}}
+@media(max-width:510px){.riverChart{max-height:55vh;height:255px}#book.atlasBook .atlasPoint{min-width:66px;max-width:26%}.atlasPoint:first-of-type{margin-left:7px}.atlasPoint:last-of-type{margin-left:-5px}.atlasPoint b{gap:2px}#book.realmBook footer{flex-wrap:nowrap}#book.realmBook footer .acts{flex-wrap:nowrap;overflow:auto;min-width:0}#book.realmBook footer button{flex:none;white-space:nowrap}#book.atlasBook .tab{padding-left:8px;padding-right:8px;padding-inline:8px}}
+
+.relocateEntry{display:flex;gap:12px;align-items:center;margin:9px 0 4px}
+.relocateEntry small{line-height:1.45}
+.relocateEntry button{flex:none}
+#planning .moveTitle,#planning .moveTools{position:absolute;left:calc(var(--safeL) + 8px);right:calc(var(--safeR) + 8px);width:max-content;max-width:calc(100% - var(--safeL) - var(--safeR) - 16px);margin:auto;display:flex;align-items:center;gap:8px;border:1px solid #e6cd95;border-radius:13px;background:#1e4038f5;color:#fff6df;box-shadow:0 3px 12px #19271b47;font-size:14px}
+#planning .moveTitle{top:calc(var(--safeT) + 9px);padding:9px 14px;line-height:1.35;text-align:center;justify-content:center}
+.moveTitle strong{flex:none;color:#f4d795;border-right:1px solid #cfbe8f88;padding-right:9px}
+#planning .moveTitle.blocked{background:#6b392def;border-color:#f2d1a2}
+#planning .moveTools{bottom:calc(var(--safeB) + 9px);padding:4px 6px;gap:4px}
+#planning .moveTools button{padding:0 13px;border-radius:8px;min-height:43px;white-space:nowrap;box-shadow:none}
+#planning .moveTools button:not(.prime){color:#fff3d7;background:#ffffff09;border:1px solid #e3d9b93d;text-shadow:none}
+#planning .moveTools button#moveHere{background:#f6d697;color:#163c30;border:1px solid #ffefc5;text-shadow:none}
+#planning .moveTools button[aria-disabled="true"]{opacity:.52}
+#planning.movingBuilding .moveTools,#planning.movingBuilding .moveTools button{pointer-events:none;opacity:0}
+@media(max-width:460px){
+  #planning .moveTitle{flex-wrap:wrap;padding:7px 10px;gap:1px 10px;font-size:13px}
+  .moveTitle strong{border:none;padding:0}
+  #planning .moveTools button{padding:0 8px;font-size:14px;min-width:42px}
+  #planning .moveTools{padding:3px;gap:3px}
+}
+
+/* 只在原任务签上追加一行。不放全屏蒙层，玩家仍能触碰地图、暂停和换速。 */
+#hud .hintSlip.guiding{
+ display:grid;grid-template-columns:minmax(0,1fr) 42px;
+ width:clamp(232px,28vw,283px);max-width:calc(100vw - var(--left) - var(--right));
+ background:linear-gradient(112deg,#fff7db,#f6e5be 87%);border:1px solid #816539;
+ box-shadow:0 3px 10px #37280533,inset 0 0 0 2px #fffae8a6;
+ border-radius:9px;gap:0
+}
+#hud .guiding .guideTop{display:flex;grid-column:1/3;border-radius:8px 8px 0 0;background:linear-gradient(110deg,#1b493b,#315c4c);align-items:stretch}
+#hud .guiding .guideTop button{font-size:13px;color:#ffefca;min-height:36px;line-height:1.2;padding:4px 8px;min-width:42px;gap:6px;white-space:nowrap}
+#hud .guiding .guideTop .guideRead{flex:1;justify-content:start;text-align:left}
+#hud .guideTop .guideRead b{font-weight:600;letter-spacing:.03em;color:#ffdb91}
+#hud .guideTop .guideRead span{flex:1;border-left:1px solid #f6de9466;padding-left:8px}
+#hud .guiding .guideTop .guideSkip{box-shadow:inset 1px 0 0 #ffe5ae3b}
+#hud .hintSlip.guiding .goal,#hud .hintSlip.guiding .goal.hearthGoal{min-width:0;max-width:none;width:100%;background:none;padding-top:6px;padding-bottom:8px}
+#hud .guiding .goal.hearthGoal{padding-left:47px}
+#hud .guiding .goal .hearthFace{left:5px}
+#hud .guiding .guideWhy{display:block;font-size:13px;white-space:normal;line-height:1.45}
+#hud .guiding .goal small{color:#90401f;font-size:13px;font-weight:650}
+#hud .guiding .showGoal{align-self:stretch;min-width:40px}
+#hud .guiding button:active{box-shadow:inset 0 0 0 3px #c7934b99}
+#book .guideSettings{width:100%;margin-bottom:8px;background:#255443;border:1px solid #1b4635;color:#fff4d3;justify-content:start}
+#book .guideSettings .symbol:last-child{margin-left:auto}
+.guideAlert,.guideLesson{margin:0 0 10px;padding:7px 11px;border-left:3px solid #aa4629;background:linear-gradient(110deg,#f9dfbd,#f5e4c7);border-radius:5px;color:#86351d}
+.guideAlert .guideRow{display:flex;gap:10px;align-items:center}
+.guideAlert .guideRow+.guideRow{margin-top:6px;padding-top:6px;border-top:1px solid #a74c2933}
+.guideAlert .guideRow small{display:block;color:#643f2d;font-size:.94em;line-height:1.4}
+.guideAlert .guideRow b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:100%;background:#b03b27;box-shadow:0 0 0 2px #fffbdf;margin:0 8px 2px 1px}
+#book .guideAlert .guideGo{padding:4px 10px;gap:4px;font-size:.95em;flex:none}
+.guideAlert details[open] summary{margin-bottom:7px}
+.guideLesson{display:flex;align-items:center;gap:9px;color:#154634;border-color:#406854;background:#e2e4c7;font-size:.94em;line-height:1.45}
+.guideLesson b{white-space:nowrap;font-weight:600;padding-right:9px;border-right:1px solid #45653855}
+#book button.guideTarget{outline:2px solid #ab4825;outline-offset:1px}
+#book .guideLesson~div button.guideTarget{outline-color:#245942}
+#book .lessonList{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#book .lesson{display:flex;gap:10px;justify-content:start;padding:10px 11px;text-align:left;white-space:normal;line-height:1.45}
+#book .lesson small{display:block;font-size:.91em;line-height:1.45;padding-top:2px;color:#634f39}
+#book .lesson i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff4d5;background:#8d673e;font-style:normal;font-weight:bold;flex:none}
+#book .lesson.past i{background:#50795a}
+#book .lesson.now{background:#204e3e;color:#fff4cd}
+#book .lesson.now small{color:#ffedc8}
+#book .lesson.now i{color:#293c32;background:#ffdb8e}
+@media(max-width:625px){
+ #book .lessonList{grid-template-columns:1fr}
+ #book.guideBook footer{gap:4px}
+ #book.guideBook footer button{padding-left:7px;padding-right:7px;padding-inline:7px;min-width:0;font-size:13px;gap:1px;white-space:normal}
+ #book.guideBook footer .acts{gap:4px}
+ #hud .location .settleTier{display:none}
+}
+@media(max-height:385px){
+ #hud .guiding .guideTop button{min-height:32px}
+ #hud .guiding .guideWhy{font-size:12px}
+ #hud .guiding .goal small{font-size:12px}
+ #hud .hintSlip.guiding .goal,#hud .hintSlip.guiding .goal.hearthGoal{padding-top:4px;padding-bottom:4px;padding-block:4px}
+}
+@media(max-height:330px){#hud .guiding .guideWhy{display:none}}
+#hud .placeName{gap:3px;max-width:calc(100vw - var(--left) - var(--right))}
+#hud .placeName .location{gap:0;min-width:0;white-space:nowrap;overflow:hidden}
+#hud .placeName .location .symbol{margin-left:3px}
+#hud .guideLand{padding:0;min-width:50px;min-height:44px;background:none;text-shadow:none;border:none;box-shadow:none;flex:none}
+#hud .guideLand b{font:600 12px/28px system-ui;color:#593712;background:linear-gradient(#fff1c1,#edc578);border:1px solid #915922;box-shadow:inset 0 0 0 1px #fff3cd,0 1px 3px #391d0c44;border-radius:6px;padding-left:7px;padding-right:7px;padding-inline:7px;white-space:nowrap}
+#hud .guideLand.ready b{background:linear-gradient(#bd5526,#923317);color:#fff5c3;border-color:#722912;box-shadow:inset 0 0 0 1px #ffd577}
+@media(min-width:520px) and (max-height:355px){
+ #hud .location .settleTier{display:none}
+}
+@media(min-width:440px) and (max-width:519px) and (max-height:459px){
+ #hud .placeName{left:calc(var(--left) + 131px);max-width:calc(100vw - var(--left) - var(--right) - 181px)}
+ #hud .placeName .location{padding-left:7px;padding-right:7px;padding-inline:7px}
+ #hud .guideLand b{padding-left:3px;padding-right:3px;padding-inline:3px;font-size:11px}
+}
+@media(max-width:439px) and (max-height:459px){
+ #hud .placeName{top:calc(var(--top) + 86px);left:var(--left)}
+ #hud .location{padding-left:4px;padding-right:4px;padding-inline:4px}
+ #hud .guideLand b{padding-left:3px;padding-right:3px;padding-inline:3px;font-size:11px}
+}
+
+#book>header .howButton{margin-left:auto;flex:0 0 44px;padding:0;min-height:44px;color:#ffedbd}
+#book>header .howButton span{display:grid;place-items:center;width:23px;height:23px;border:1.6px solid currentColor;border-radius:50%;font:600 16px/1 system-ui}
+#book>header .howButton+.close{margin-left:-6px;flex:none}
+#book>header .goback{flex:none}
+#book>header small:empty{display:none}
+#book>header #heading{min-width:0;flex-shrink:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ask .howDialog{width:min(450px,100%);display:flex;flex-direction:column;overflow:hidden;padding:0;color:#223f38}
+.howDialog header{flex:none;display:flex;gap:5px;align-items:center;padding:3px 7px 3px 16px;background:linear-gradient(110deg,#1e5046,#286757)}
+.howDialog header h2{font-size:23px;color:#fff5d6;letter-spacing:.05em;overflow-wrap:anywhere}
+.howDialog header .ic{color:#fff5d6;margin-left:auto;background:none;box-shadow:none;border:none;flex:none}
+.howCopy{padding:14px 18px 18px;min-height:0;overflow:auto;overscroll-behavior:contain}
+.howCopy h3{font:700 1em/1.5 system-ui;color:#1c6255;margin:12px 0 3px;padding-top:10px;border-top:1px solid #ae976955}
+.howCopy p{font-size:1em;line-height:1.65}
+@media(max-height:390px){.howCopy{padding:9px 14px 13px}.howCopy h3{padding-top:6px;margin-top:8px}}
+
+#book.laneSheet .laneButtons{display:flex;align-items:center;justify-content:flex-end;grid-column:2;grid-row:1;justify-self:end}
+#book.laneSheet .howButton{font:700 18px/1 system-ui;border-radius:50%;padding:0}
+@media(max-height:450px){
+ #book.byreDay>header{display:contents}
+ #book.byreDay>header>:not(.howButton){display:none}
+ #book.byreDay>header .howButton{position:absolute;top:3px;right:4px;z-index:1;color:var(--pine);border:0;min-width:44px}
+ #book.byreDay .content{padding-right:51px;min-height:50px}
+}
+
+/* 大字和窄屏下保留各处原来的层次，避免标记叠着小字继续缩小。 */
+#book small .tag,#book .tag small,#book .portLabel small,#book .flowLine small,
+#book .shore-strip small,#book .atlasPoint small{font-size:max(12px,.88em)}
+#book .tag{font-size:max(12px,.82em)}
+#book.careSheet .line small,#book .landTabs .tab small,
+#book .hamHints small,#book .kin-copy small,#book .kin-card .nw{font-size:max(12px,.87em)}
+#book>header #heading{min-width:0;flex:none;max-width:calc(100% - 168px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#book>header>small{min-width:0}
+#book>header .er-open{font-size:16px;white-space:nowrap}
+/* 村志的日期和「乡约」同处副标题，需给文字换行的空间。 */
+#book>header>small:has(.er-open){
+  display:flex;align-items:center;white-space:normal;
+  overflow-wrap:anywhere;line-height:1.28
+}
+#book>header .er-open{flex:none;margin-right:6px}
+#book.handPage.narrow>header>small{white-space:normal;line-height:1.28}
+@media (min-width:960px){
+  #book.handPage.narrow>header #heading{font-size:26px;letter-spacing:.03em}
+}
+@media (max-width:550px) and (min-height:451px) and (orientation:portrait){
+  #book.byreDay>header{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;row-gap:0}
+  #book.byreDay>header #heading{max-width:100%;font-size:20px}
+  #book.byreDay>header>small{grid-column:1/-1;grid-row:2;white-space:normal;line-height:1.35;padding-bottom:5px}
+}
+#book.atlasBook .atlasPoint.clear:first-of-type b{
+  display:block;white-space:normal;overflow-wrap:anywhere;text-wrap:balance
+}
+#book.atlasBook .atlasPoint.clear:first-of-type svg{vertical-align:middle}
+@media (max-width:690px) and (orientation:landscape){
+  #book>header{column-gap:6px}
+  #book>header #heading{font-size:20px;letter-spacing:.03em}
+  #book>header>small:not(:empty):not(:has(button)){
+    font-size:13px;line-height:1.28;white-space:normal;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2
+  }
+  #book.atlasBook .atlasPoint.clear:first-of-type{max-width:20%;padding-left:3px;padding-right:3px;padding-inline:3px}
+  #book.atlasBook .atlasPoint.clear:first-of-type b{font-size:clamp(12px,2.4vw,15px)}
+  #book.atlasBook .atlasPoint.clear:first-of-type svg{display:none}
+}
+/* 窄竖屏给提示另留一行。乡约入口也在这里，裁掉就无法点开。 */
+@media(max-width:550px) and (orientation:portrait){
+  #book:not(.byreDay)>header{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;
+    row-gap:0;height:auto
+  }
+  #book:not(.byreDay)>header>small:not(:empty){
+    grid-column:1/-1;grid-row:2;white-space:normal;overflow-wrap:anywhere;
+    font-size:max(12px,.88em);padding:0 1px 5px;line-height:1.35
+  }
+  #book:not(.byreDay)>header>small:empty{display:none}
+  #book:not(.byreDay)>header #heading{
+    font-size:clamp(19px,5.1vw,23px);max-width:100%;white-space:normal;
+    overflow-wrap:anywhere;text-wrap:balance
+  }
+  #book.atlasBook footer .acts{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1;gap:4px;
+    overflow:visible
+  }
+  #book.atlasBook footer .acts button{padding-left:3px;padding-right:3px;padding-inline:3px;font-size:13px}
+  #book.realmBook footer{flex-wrap:wrap}
+  #book.realmBook footer .acts{flex-wrap:wrap;flex:auto}
+  #book.realmBook footer .acts button{flex:auto}
+  #book.realmBook footer>.prime{flex:auto}
+}
+@media(max-width:360px){
+  #book .co-strip{flex-wrap:wrap}
+  #book .co-strip button.co-chip{font-size:12px}
+}
+
+/* 开孔占去空间后用弹窗的可用宽度分配两栏，说明栏独立滚动。 */
+@media (min-width:536px) and (max-width:760px) and (orientation:landscape){
+  #book.canalBook .canalLayout{
+    grid-template-columns:minmax(0,1fr) minmax(128px,31%);
+    min-width:0;gap:6px
+  }
+  #book.canalBook .cnSide{min-width:0;overflow-wrap:anywhere}
+  #book.canalBook .cnTotal{gap:0 4px}
+}
+
 /* 安卓老版 WebView 的弹性布局间隔、画幅与按钮回退。 */
 @supports not (aspect-ratio:1 / 1) {
   .frontSign>*{margin:0 5px}
@@ -2419,6 +2778,27 @@ button.house-mat{display:flex;align-items:center;text-align:left;gap:6px;padding
 }
 
 @media (pointer:coarse){button:focus{outline:none}button:focus-visible{outline:2px solid #ad612f;outline-offset:2px}}
+
+/* 背景与地图始终占满视口。仅把操作条移到两侧开孔之间，网页沿用 env 安全区。 */
+:root{
+  --safeMid:calc(50% + (var(--safeL) - var(--safeR)) / 2);
+  --safeRoom:calc(100% - var(--safeL) - var(--safeR) - 12px)
+}
+#veil.laneOpen{
+  padding:calc(var(--safeT) + 4px) calc(var(--safeR) + 6px) calc(var(--safeB) + 9px) calc(var(--safeL) + 6px)
+}
+#book.fullScene .sceneMat:after{top:calc(8px + var(--safeT));right:calc(8px + var(--safeR))}
+#planning .planName,#planning .planCmd,#planning .journeyBar,#planning .groveBar{
+  left:var(--safeMid);transform:translateX(-50%);width:max-content;max-width:min(96%,var(--safeRoom))
+}
+#stoveHud,.duskControls,.duskChip,.fieldDecision{left:var(--safeMid);max-width:var(--safeRoom)}
+.fieldChip,#toast{left:var(--safeMid)}
+#fieldHud .fieldChip.shift{right:calc(var(--safeR) + 9px)}
+#world.pathQuestion~#toast{top:calc(var(--safeT) + 2%)}
+@media(max-width:530px){
+  #fieldHud .fieldChip{max-width:var(--safeRoom)}
+  #fieldHud .fieldChip.shift{max-width:min(90%,var(--safeRoom))}
+}
 .webRetry{opacity:0;pointer-events:none;animation:reveal 1s 18s forwards;color:#764421;font-size:15px;text-underline-offset:4px}@keyframes reveal{to{opacity:1;pointer-events:auto}}</style>
 </head>
 <body>
@@ -2434,5 +2814,5 @@ button.house-mat{display:flex;align-items:center;text-align:left;gap:6px;padding
 <div id="toast" role="status" aria-live="polite"></div>
 <input id="openfile" type="file" accept=".json,application/json" hidden>
 <div id="loading"><div class="loadseal">水</div><strong>云溪长卷</strong><span id="loadmsg">铺开芦湾的山水</span><progress id="bar" value="0" max="13"></progress><a class="webRetry" href="./">若进度长时间不变，点此重新载入</a></div>
-<script src="game/06839340c0fd9f320732f837.js"></script>
+<script src="game/bda4ddb4aff5b8f09e6ac4d5.js"></script>
 </body></html>
