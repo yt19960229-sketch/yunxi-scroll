@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#223f36">
-<meta name="referrer" content="no-referrer"><link rel="preload" href="game/fd4e1f0b621f42143e8cfabc.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
-<style>@font-face{font-family:Yunxi;src:url(text/9fc4d62ce7a20e0e9aa907ac.woff2) format('woff2');font-display:swap}
+<meta name="referrer" content="no-referrer"><link rel="preload" href="game/16a099daa056525d104e9ae0.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
+<style>@font-face{font-family:Yunxi;src:url(text/0252a952307c07057715981d.woff2) format('woff2');font-display:swap}
 :root{
  --ink:#302d24;--deep:#193e36;--pine:#21624e;--moss:#699060;--rust:#a33c29;--dull:#75644b;--gold:#e9c986;
  --faint:#bd94595e;--paper:#f5e8c6;--cream:#fff6de;--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px);
@@ -2528,6 +2528,150 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
 @media(max-width:630px){#book.atlasBook .atlasPoint{padding:3px 6px;min-width:69px;max-width:24%}.atlasPoint b{font-size:16px}.atlasPoint small{font-size:11px}.atlasBook footer button{padding-left:7px;padding-right:7px;padding-inline:7px}}
 @media(max-width:510px){.riverChart{max-height:55vh;height:255px}#book.atlasBook .atlasPoint{min-width:66px;max-width:26%}.atlasPoint:first-of-type{margin-left:7px}.atlasPoint:last-of-type{margin-left:-5px}.atlasPoint b{gap:2px}#book.realmBook footer{flex-wrap:nowrap}#book.realmBook footer .acts{flex-wrap:nowrap;overflow:auto;min-width:0}#book.realmBook footer button{flex:none;white-space:nowrap}#book.atlasBook .tab{padding-left:8px;padding-right:8px;padding-inline:8px}}
 
+/* 水路、松林、陶窑。三个游戏共用小屏 330 × 170 的内容区。 */
+.lfPond,.lfForest,.lfKiln{
+ width:100%;max-width:470px;height:clamp(150px,41vh,190px);margin:auto;
+ display:grid;box-sizing:border-box;border-radius:12px;box-shadow:inset 0 0 0 1px #5a492b55;
+ overflow:hidden;font:600 15px/1.3 system-ui,sans-serif
+}
+.lfPond button,.lfForest button,.lfKiln button{width:100%;height:100%;min-height:44px;min-width:0;margin:0;padding:0;box-sizing:border-box}
+.lfPond button:focus-visible,.lfForest button:focus-visible,.lfKiln button:focus-visible{outline:3px solid #f5b642;outline-offset:-4px}
+.lfPond svg,.lfForest svg,.lfKiln svg{pointer-events:none;display:block}
+.lfPond{
+ background:radial-gradient(ellipse at 20% 95%,#467b64,transparent 50%),linear-gradient(118deg,#1b555a,#598a68);
+ grid-template-columns:12% 76% 12%;grid-template-rows:repeat(3,1fr);padding:5px 0
+}
+.lfPond>div:nth-child(2){display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);grid-column:2;grid-row:1/4}
+.lfGate{grid-column:1;display:flex;align-items:center;justify-content:center}
+.lfGate.lfFlower{grid-column:3}
+.lfGate svg{width:100%;max-width:48px}
+.lfPond .lfCanal{
+ border:0;border-radius:5px;box-shadow:inset 0 0 0 1px #71522ca8,inset 0 4px 0 #fff1b766;
+ background:radial-gradient(circle at 11% 14%,#f8e5ac 1px,transparent 2px),linear-gradient(158deg,#e3c98e,#c5a65c)
+}
+.lfCanal svg{height:100%;width:100%;position:absolute;left:0;top:0;overflow:visible}
+.lfCanal path{fill:none;stroke-width:16;stroke:#795a33}
+.lfCanal path+path{stroke-width:12;stroke:#ac854e}
+.lfCanal path+path+path{stroke-width:2;stroke:#cea670;stroke-dasharray:5 5}
+.lfCanal.lfWet path{stroke:#20585c}
+.lfCanal.lfWet path+path{stroke:#3da6ae}
+.lfCanal.lfWet path+path+path{stroke:#b7f3ed}
+.lfForest{
+ grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:5px;
+ background:linear-gradient(120deg,#163c32,#567652)
+}
+.lfForest .lfBush{background:linear-gradient(151deg,#b3c583,#74954d);border:1px solid #48693a;box-shadow:inset 0 1px #dbe0a4}
+.lfBush svg{height:92%;max-height:47px;position:absolute;top:4%;left:0;width:100%}
+.lfBush:nth-child(3n+2) svg{transform:scaleX(-1)}
+.lfForest .lfClue{background:#f6ebc8;box-shadow:inset 0 0 0 3px #e1cb98;color:#264a3e;font-size:23px}
+.lfForest .lfFound{background:#fff2b5;box-shadow:inset 0 0 0 3px #d5973b}
+.lfKiln{background:linear-gradient(120deg,#59332a,#803c26);padding:8px;color:#ffe5bc;gap:6px;grid-template-rows:1fr 1.25fr 1.4fr}
+.lfStages,.lfTools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.lfStages span{display:flex;justify-content:center;align-items:center;gap:6px;white-space:nowrap;border-radius:6px;background:#412a24}
+.lfStages .lfNow{background:#ffd992;color:#642b15;box-shadow:inset 0 0 0 2px #ffbd63}
+.lfStages .lfDone{background:#315c4c;color:#f9efce}
+.lfStages .lfDone:before{content:"✓"}
+.lfHeat{display:flex;align-items:center;padding:0 4px;gap:5px;white-space:nowrap}
+.lfHeat svg{height:36px;width:32px}
+.lfHeat>div{flex:1;display:grid;grid-template-columns:repeat(15,1fr);gap:2px;margin-left:4px}
+.lfHeat i{height:17px;border-radius:3px;background:#341e19}
+.lfHeat .lit{background:linear-gradient(#ffdb74,#f07d31)}
+.lfHeat .goal{outline:2px solid #fff6d4;outline-offset:0;position:relative}
+.lfHeat .goal:before{content:"";position:absolute;left:50%;top:-9px;transform:translateX(-50%);border:3px solid transparent;border-top:5px solid #fff6d4}
+.lfTools .lfTool{font:650 15px/1.2 system-ui,sans-serif;background:linear-gradient(#fff8dd,#edcd97);color:#613726;border:0}
+.lfTools .lfTool:last-child{background:linear-gradient(#eef6e5,#bad3c7);color:#274a41}
+.lfTools .lfTool[aria-disabled=true]{background:#e2d8c8;color:#796452;opacity:.82}
+
+.llLoom,.llStage{
+ width:100%;max-width:470px;margin:auto;display:grid;box-sizing:border-box;
+ font:600 14px/1.2 system-ui,sans-serif;text-align:center;isolation:isolate
+}
+.llLoom{
+ grid-template-columns:29% minmax(0,1fr);gap:6px;padding:3px 5px 6px;
+ border-radius:9px;background:repeating-linear-gradient(89deg,#ffe4a30a 0 3px,transparent 4px 10px),linear-gradient(#754622,#4a2a18);
+ border:1px solid #58331b;box-shadow:inset 0 0 0 2px #ba8749,inset 0 3px 8px #2f1609;
+ color:#ffefbe
+}
+.llLoom b{display:block;height:22px;line-height:21px;color:#fff1c4;letter-spacing:.1em}
+.llLoom .llSample,.llLoom .llWork{min-width:0}
+.llLoom .llSample{padding:0 2px;background:#311a0d50;border-radius:5px}
+.llShuttle{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:2px}
+.llLoom .llRibbon,.llLoom button,.llStage button{margin:0;min-width:0;min-height:44px;height:44px;width:100%;padding:0;gap:0}
+.llLoom .llRibbon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:4px;overflow:hidden;background:#deb87a;border:2px solid #d9af72;box-shadow:none}
+.llLoom .llSample .llRibbon{border-radius:0;border-width:2px 0}
+.llRibbon i{
+ position:relative;display:grid;place-items:center;min-width:0;height:100%;color:#ffedbb;
+ box-shadow:inset 1px 0 #ffebaa40,inset -1px 0 #3c240b40
+}
+.llRibbon i:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:repeating-linear-gradient(#340b0014 0 1px,transparent 1px 3px);border-top:2px dotted #ffe19866;border-bottom:2px dotted #ffe19866;border-block:2px dotted #ffe19866}
+.llRibbon .llColor0{background:#157069}
+.llRibbon .llColor1{background:#ad432e}
+.llRibbon .llColor2{background:#39578c}
+.llRibbon i svg{width:100%;max-width:30px;height:auto;pointer-events:none}
+.llLoom .llLeft,.llLoom .llRight{
+ color:#643612;background:linear-gradient(#ffe9b4,#d5a260);border:2px solid #744222;
+ box-shadow:inset 0 0 0 1px #fff1c266;border-radius:10px
+}
+.llLoom button.llSelected{border-color:white;outline:2px solid #ffdf56;outline-offset:-4px;z-index:1;filter:brightness(1.25)}
+.llShuttle button.llLeft svg,.llShuttle button.llRight svg{width:22px;height:22px}
+.llShuttle .llRight svg{transform:rotate(180deg)}
+.llStage{
+ grid-template-columns:minmax(0,1fr) 31%;gap:5px;height:164px;align-items:stretch;
+ padding:6px;border:2px solid #846340;border-radius:10px;color:#ffe4ad;
+ background:radial-gradient(ellipse at 40% 100%,#286066,#12333e 80%);
+ box-shadow:inset 0 0 0 2px #0b2635,inset 0 0 0 3px #bca56e
+}
+.llStage .llLights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,1fr);min-width:0}
+.llStage .llLamp{
+ position:relative;height:100%;border-radius:6px;background:transparent;border:1px solid transparent;
+ box-shadow:none;overflow:visible
+}
+.llLights button.llLit{background:radial-gradient(ellipse closest-side,#f2aa4a7a,transparent)}
+.llLights button.llTip{border-color:#fffbe3;box-shadow:inset 0 0 0 1px #fffbe3}
+.llStage .llLamp svg{width:46px;height:46px;pointer-events:none;overflow:visible}
+.llStage .llLit svg{filter:drop-shadow(0 0 4px #ff933b9e)}
+.llLegend{border-left:1px solid #dabc7d69;display:flex;flex-direction:column;align-items:center;justify-content:space-around;min-width:0;padding:0 3px 0 7px}
+.llLegend b{color:#ffedc0;font-size:14px}
+.llLegend svg{max-width:100%;width:72px;height:52px}
+.llLegend button.llClue{max-width:112px;white-space:nowrap;font-size:14px;color:#563817;background:linear-gradient(#fff0cd,#e8c783);border:1px solid #b68b48}
+.llStage button:active,.llLoom button:active{filter:brightness(1.3)}
+
+#book.localPlay{width:min(800px,96vw)}
+#book.localPlay>.content{padding:10px 12px}
+.localStage{display:grid;grid-template-columns:minmax(285px,1.62fr) minmax(143px,1fr);align-items:center;gap:12px}
+.localDesk,.localBrief{min-width:0}
+.localBrief{color:#364c42;line-height:1.5;overflow-wrap:anywhere}
+.localHead{display:flex;align-items:center;gap:9px}
+.localHead svg,.localCard svg{flex:none}
+.localHead b{font-size:1.1em;color:#135646}
+.localHead small,.localCard small{display:block;color:#725132;font-size:.95em;line-height:1.5}
+.localBrief p{text-wrap:balance;margin:8px 0 0;padding-top:8px;border-top:1px solid #baa77f77}
+.localCard{display:flex;align-items:center;padding:7px;gap:7px;border-bottom:1px solid #ae956355}
+.localCard.unopened>svg{filter:grayscale(.75);opacity:.66}
+.localCard.featured{background:#cfe2c077;border-radius:9px}
+.localCard b{color:#175345}
+.localCard button{min-height:44px}
+#book .realmFun{width:100%;display:flex;justify-content:center;align-items:center;gap:6px;min-height:45px;margin:4px 0}
+#book .realmFun small{color:inherit;font-size:.9em;opacity:.95}
+#book.localPlay footer{display:flex;justify-content:flex-end;gap:7px}
+#book.localPlay footer button:first-child{margin-right:auto}
+@media(max-height:420px){
+ #book.localPlay>.content{padding:5px 8px}
+ .localStage{gap:8px}
+ .localHead svg{width:39px;height:39px}
+ .localBrief p,.localHead small{line-height:1.34}
+ .localBrief p{padding-top:5px;margin-top:5px}
+}
+@media(max-width:566px){
+ .localStage{display:flex;flex-direction:column-reverse;align-items:stretch;gap:7px}
+ .localHead svg{width:40px;height:40px}
+ .localBrief p{margin:4px 0 0;padding-top:3px}
+ #book.localPlay>.content{padding:6px}
+ .localCard{flex-wrap:wrap;padding:5px 0;gap:4px}
+ .localCard .stretch{min-width:115px}
+ .localCard>svg{width:34px;height:34px}
+ #book.localPlay footer button{padding-left:7px;padding-right:7px;padding-inline:7px;min-height:44px}
+}
 .relocateEntry{display:flex;gap:12px;align-items:center;margin:9px 0 4px}
 .relocateEntry small{line-height:1.45}
 .relocateEntry button{flex:none}
@@ -2940,5 +3084,5 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
 <div id="toast" role="status" aria-live="polite"></div>
 <input id="openfile" type="file" accept=".json,application/json" hidden>
 <div id="loading"><div class="loadseal">水</div><strong>云溪长卷</strong><span id="loadmsg">铺开芦湾的山水</span><progress id="bar" value="0" max="13"></progress><a class="webRetry" href="./">若进度长时间不变，点此重新载入</a></div>
-<script src="game/fd4e1f0b621f42143e8cfabc.js"></script>
+<script src="game/16a099daa056525d104e9ae0.js"></script>
 </body></html>
