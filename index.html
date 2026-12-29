@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#223f36">
-<meta name="referrer" content="no-referrer"><link rel="preload" href="game/1abf7ab3975b01fd89257241.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
-<style>@font-face{font-family:Yunxi;src:url(text/05be4f7c3f23771e543288bd.woff2) format('woff2');font-display:swap}
+<meta name="referrer" content="no-referrer"><link rel="preload" href="game/1ac8917996445873571b76c3.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
+<style>@font-face{font-family:Yunxi;src:url(text/9fc4d62ce7a20e0e9aa907ac.woff2) format('woff2');font-display:swap}
 :root{
  --ink:#302d24;--deep:#193e36;--pine:#21624e;--moss:#699060;--rust:#a33c29;--dull:#75644b;--gold:#e9c986;
  --faint:#bd94595e;--paper:#f5e8c6;--cream:#fff6de;--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px);
@@ -2648,6 +2648,82 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
  #book.byreDay .content{padding-right:51px;min-height:50px}
 }
 
+/* 带路和说明用同样的展开方式。收起时保留本次操作与最相关的村况。 */
+#book.manualBook>header .manualIndex{
+ margin-left:auto;border:1px solid #eddaaa91;border-radius:8px;background:#ffffff12;
+ color:#fff1ce;font:600 15px/1.2 system-ui;box-shadow:none;min-height:42px;white-space:nowrap;padding:4px 13px
+}
+#book.manualBook>header .howButton{margin-left:0}
+#book.manualBook .content{padding:12px 17px 14px}
+.manualIntro{display:flex;align-items:center;gap:14px;min-height:74px}
+.manualIntro img{flex:none;object-fit:contain}
+.manualIntro p,.howCopy p,#howDetail p,.ruleFold p{margin:0;line-height:1.56;overflow-wrap:anywhere}
+.manualIntro strong,.howCopy strong,.ruleFold strong{font-weight:650;color:#1b634e}
+.ruleFold{margin:8px 0 0;border-top:1px solid #ad936755;color:#33483e}
+.ruleFold>summary{display:flex;align-items:center;gap:10px;min-height:44px;list-style:none;color:#175f4f;font-weight:600;padding:7px 3px;line-height:1.34}
+.ruleFold>summary::-webkit-details-marker{display:none}
+.ruleFold>summary:after{content:"";margin:0 7px 4px auto;flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ruleFold[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+.ruleFold>div{padding:0 4px 6px}
+#howDetail p,.ruleFold p{position:relative;padding-left:15px}
+#howDetail p+p,.ruleFold p+p{margin-top:5px}
+#howDetail p:before,.ruleFold p:before{content:"";width:5px;height:5px;position:absolute;left:1px;top:.65em;background:#b27c39;transform:rotate(45deg)}
+#book.manualMenu{width:min(674px,96vw)}
+.indexLine{display:flex;align-items:center;gap:12px}
+.indexLine+.indexLine{padding-top:9px;margin-top:9px;border-top:1px solid #a78a5b66}
+.indexLine h3{margin:0;min-width:6.4em;font-size:1em;color:#75532c}
+.indexLine>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;gap:6px}
+.indexLine button{min-height:44px;padding:5px 4px;white-space:normal;line-height:1.3}
+#ask .howDialog{max-height:min(78vh,100%);width:min(466px,100%)}
+#ask .howCopy{padding:13px 16px 12px}
+.howCopy .howNow{margin-top:10px;background:#e1e8d578;padding:7px 10px;border-left:3px solid #57836c;border-radius:3px}
+.howCopy .howNow b{color:#165842}
+.howCopy .howNow.warning{background:#f5dfbe;border-color:#ac4c2a}
+.howCopy .howNow.warning b{color:#8b361b}
+.howCopy .ruleFold+.ruleFold{margin-top:0}
+.howCopy .howTopics{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px}
+.howTopics button{font-size:.94em;padding:6px 10px;min-height:43px;color:#225946}
+.howTopics button[aria-expanded=true]{color:#fff7e4;background:#275f50;border-color:#184d3f}
+@media(max-width:515px){
+ .indexLine{display:block}
+ .indexLine h3{margin-bottom:6px}
+ .indexLine>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #book.manualBook>header{gap:4px}
+ #book.manualBook>header .manualIndex{font-size:14px;padding-left:8px;padding-right:8px;padding-inline:8px}
+ #book.manualBook .content{padding:10px}
+ .manualIntro{gap:8px}.manualIntro img{width:56px;height:56px}
+}
+@media(max-height:420px){
+ #ask .howCopy{padding:9px 13px 10px}
+ .howCopy .howNow{margin-top:6px;padding:5px 9px}
+ .howCopy .howTopics{margin-top:6px}
+ #book.manualBook .content{padding:8px 12px}
+ .manualIntro{min-height:60px}.manualIntro img{width:62px;height:62px}
+ #ask .howDialog{max-height:min(86vh,100%)}
+}
+
+#howDetail{margin-top:9px;border-top:1px solid #b9a87b6b;padding-top:9px}
+.howTopics button i{display:inline-block;width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;margin:0 0 4px 6px}
+.howTopics button[aria-expanded=true] i{transform:rotate(225deg);margin-bottom:-3px}
+
+#ask .dialog.howDialog{padding:0}
+#ask .howDialog header h2{line-height:1.25}
+.howCopy.topicOpen>p:first-child{display:none}
+.howCopy.topicOpen>.howTopics{margin-top:0}
+.howCopy.topicOpen>.howNow{margin-top:0;margin-bottom:7px}
+.howCopy.topicOpen>.howNow:not(.warning){display:none}
+.manualIntro p,.howCopy>p:first-child{text-wrap:balance}
+.manualIntro strong,.howCopy strong,.ruleFold strong{word-break:normal;white-space:nowrap}
+@supports not (text-wrap:balance){.manualIntro p{line-break:strict}}
+@media(max-width:465px){
+ #book.manualBook>header{flex-wrap:nowrap;padding-left:8px;padding-right:8px;padding-inline:8px;gap:2px}
+ #book.manualBook>header .leaf{display:none}
+ #book.manualBook>header #heading{flex-shrink:1;max-width:none;font-size:20px}
+ #book.manualBook>header .manualIndex{padding:4px 6px;min-width:44px;flex:none}
+ #book.manualBook>header .howButton+.close{margin-left:0}
+ #book.manualBook>header .goback{width:42px}
+}
+
 /* 大字和窄屏下保留各处原来的层次，避免标记叠着小字继续缩小。 */
 #book small .tag,#book .tag small,#book .portLabel small,#book .flowLine small,
 #book .shore-strip small,#book .atlasPoint small{font-size:max(12px,.88em)}
@@ -2826,5 +2902,5 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
 <div id="toast" role="status" aria-live="polite"></div>
 <input id="openfile" type="file" accept=".json,application/json" hidden>
 <div id="loading"><div class="loadseal">水</div><strong>云溪长卷</strong><span id="loadmsg">铺开芦湾的山水</span><progress id="bar" value="0" max="13"></progress><a class="webRetry" href="./">若进度长时间不变，点此重新载入</a></div>
-<script src="game/1abf7ab3975b01fd89257241.js"></script>
+<script src="game/1ac8917996445873571b76c3.js"></script>
 </body></html>
