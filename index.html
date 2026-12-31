@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#223f36">
-<meta name="referrer" content="no-referrer"><link rel="preload" href="game/a93d45e99b6ccf8e5f7bdca9.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
-<style>@font-face{font-family:Yunxi;src:url(text/8c1a42bdd8f05782a6541466.woff2) format('woff2');font-display:swap}
+<meta name="referrer" content="no-referrer"><link rel="preload" href="game/7c0d92cbd668d4af709ac721.js" as="script"><link rel="icon" href="data:,"><title>云溪长卷 · 芦湾</title>
+<style>@font-face{font-family:Yunxi;src:url(text/ec70a7ca0a4675107b38d9a8.woff2) format('woff2');font-display:swap}
 :root{
  --ink:#302d24;--deep:#193e36;--pine:#21624e;--moss:#699060;--rust:#a33c29;--dull:#75644b;--gold:#e9c986;
  --faint:#bd94595e;--paper:#f5e8c6;--cream:#fff6de;--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px);
@@ -3322,6 +3322,20 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
   #fieldHud .fieldChip{max-width:var(--safeRoom)}
   #fieldHud .fieldChip.shift{max-width:min(90%,var(--safeRoom))}
 }
+
+#planning .layoutHead,#planning .layoutFoot{position:absolute;left:calc(var(--safeL) + 6px);right:calc(var(--safeR) + 6px);width:max-content;max-width:calc(100% - var(--safeL) - var(--safeR) - 12px);margin:auto;padding:5px;border:1px solid #e6cd95;border-radius:13px;background:#153e37f5;color:#fff5d3;box-shadow:0 3px 12px #19271b47;text-align:center}
+#planning .layoutHead{top:calc(var(--safeT) + 5px)}
+#planning .layoutFoot{bottom:calc(var(--safeB) + 5px);max-width:min(760px,calc(100% - var(--safeL) - var(--safeR) - 12px))}
+#planning :is(.layoutHead,.layoutFoot)>div{display:flex;align-items:center;gap:4px;overflow:auto;scrollbar-width:none;touch-action:pan-x;overscroll-behavior:contain;justify-content:safe center}
+#planning #layoutItems{margin-top:4px;max-width:100%}
+#planning .layoutHead small{display:block;color:#ffe9b6;line-height:1.4;margin-top:3px;max-width:min(94vw,440px)}
+#planning :is(.layoutHead,.layoutFoot) button{min-width:42px;min-height:42px;font-size:14px;padding:4px 9px;flex:none;white-space:nowrap}
+#planning #layoutItems button:not(.chosen){background:#fffcde16;color:#fff6d5}
+#planning :is(.layoutHead,.layoutFoot) button.chosen{background:#ffda8f;color:#223f37}
+@media(max-width:500px){#planning :is(.layoutHead,.layoutFoot) button{padding-left:5px;padding-right:5px;padding-inline:5px;font-size:13px}}
+#hud .dock .foldDock,#hud .unfoldDock{background:#1a433bef;color:#fff3ce;border:1px solid #efce8d;padding:0;min-width:42px;min-height:42px;border-radius:50%;pointer-events:auto}
+#hud .dock .foldDock{position:absolute;right:0;bottom:calc(100% + 4px)}
+#hud .unfoldDock{position:absolute;right:var(--right);bottom:var(--bottom);width:auto;padding:0 12px;border-radius:14px}
 .webRetry{opacity:0;pointer-events:none;animation:reveal 1s 18s forwards;color:#764421;font-size:15px;text-underline-offset:4px}@keyframes reveal{to{opacity:1;pointer-events:auto}}</style>
 </head>
 <body>
@@ -3337,5 +3351,5 @@ button[aria-disabled=true]:not(.ic),button:disabled{color:#786b52;background:#ea
 <div id="toast" role="status" aria-live="polite"></div>
 <input id="openfile" type="file" accept=".json,application/json" hidden>
 <div id="loading"><div class="loadseal">水</div><strong>云溪长卷</strong><span id="loadmsg">铺开芦湾的山水</span><progress id="bar" value="0" max="13"></progress><a class="webRetry" href="./">若进度长时间不变，点此重新载入</a></div>
-<script src="game/a93d45e99b6ccf8e5f7bdca9.js"></script>
+<script src="game/7c0d92cbd668d4af709ac721.js"></script>
 </body></html>
